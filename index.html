@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRInternet - 个人主页</title>
+    <!-- 网页图标，使用用户头像并确保是圆形的 -->
+    
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/1000000?v=4" type="image/png">
+    <!-- 使用SVG过滤器确保头像显示为圆形 -->
+    <svg width="0" height="0" style="position:absolute;">
+        <filter id="roundAvatar">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+        </filter>
+    </svg>
+    <style>
+        link[rel="icon"] {
+            filter: url(#roundAvatar);
+        }
+    </style>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Tailwind Typography Plugin -->
+    <script>
+        // 应用 Markdown 样式的函数
+        function applyMarkdownStyles() {
+            const readmeContent = document.getElementById('readme-content');
+            if (readmeContent) {
+                const h1Elements = readmeContent.querySelectorAll('h1');
+                const h2Elements = readmeContent.querySelectorAll('h2');
+                const h3Elements = readmeContent.querySelectorAll('h3');
+                const h4Elements = readmeContent.querySelectorAll('h4');
+                const pElements = readmeContent.querySelectorAll('p');
+                const ulElements = readmeContent.querySelectorAll('ul');
+                const olElements = readmeContent.querySelectorAll('ol');
+                const liElements = readmeContent.querySelectorAll('li');
+                const codeElements = readmeContent.querySelectorAll('code');
+                const preElements = readmeContent.querySelectorAll('pre');
+                const aElements = readmeContent.querySelectorAll('a');
+                const imgElements = readmeContent.querySelectorAll('img');
+                const blockquoteElements = readmeContent.querySelectorAll('blockquote');
+                const hrElements = readmeContent.querySelectorAll('hr');
+                const tableElements = readmeContent.querySelectorAll('table');
+                
+                h1Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-4xl font-bold mt-8 mb-4 text-gray-900 dark:text-white border-b pb-3 border-gray-300 dark:border-gray-700';
+                    }
+                });
+                h2Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-3xl font-bold mt-6 mb-3 text-gray-900 dark:text-white border-b pb-2 border-gray-300 dark:border-gray-700';
+                    }
+                });
+                h3Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-2xl font-bold mt-5 mb-2 text-gray-900 dark:text-white';
+                    }
+                });
+                h4Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-xl font-bold mt-4 mb-2 text-gray-900 dark:text-white';
+                    }
+                });
+                pElements.forEach(el => {
+                    if (!el.className.includes('text-gray')) {
+                        el.className = 'mb-4 text-gray-700 dark:text-gray-300 leading-relaxed';
+                    }
+                });
+                ulElements.forEach(el => {
+                    if (!el.className.includes('list-disc')) {
+                        el.className = 'list-disc list-inside mb-4 ml-4 text-gray-700 dark:text-gray-300 space-y-1';
+                    }
+                });
+                olElements.forEach(el => {
+                    if (!el.className.includes('list-decimal')) {
+                        el.className = 'list-decimal list-inside mb-4 ml-4 text-gray-700 dark:text-gray-300 space-y-1';
+                    }
+                });
+                liElements.forEach(el => {
+                    if (!el.className.includes('mb')) {
+                        el.className = 'mb-1';
+                    }
+                });
+                codeElements.forEach(el => {
+                    if (el.parentElement.tagName !== 'PRE' && !el.className.includes('bg-gray')) {
+                        el.className = 'bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded text-red-600 dark:text-red-400 font-mono text-sm break-words';
+                    }
+                });
+                preElements.forEach(el => {
+                    if (!el.className.includes('bg-gray-900')) {
+                        el.className = 'bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm';
+                    }
+                });
+                aElements.forEach(el => {
+                    if (!el.className.includes('text-blue')) {
+                        el.className = 'text-blue-600 dark:text-blue-400 hover:underline font-semibold';
+                    }
+                });
+                imgElements.forEach(el => {
+                    if (!el.className.includes('max-w-full')) {
+                        el.className = 'max-w-full h-auto rounded-lg my-4 shadow-lg';
+                    }
+                });
+                blockquoteElements.forEach(el => {
+                    if (!el.className.includes('border-l')) {
+                        el.className = 'border-l-4 border-gray-400 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 pl-4 py-2 my-4 text-gray-700 dark:text-gray-300 italic';
+                    }
+                });
+                hrElements.forEach(el => {
+                    if (!el.className.includes('border')) {
+                        el.className = 'my-6 border-t border-gray-300 dark:border-gray-700';
+                    }
+                });
+                tableElements.forEach(el => {
+                    if (!el.className.includes('min-w-full')) {
+                        el.className = 'min-w-full border-collapse border border-gray-300 dark:border-gray-700 my-4';
+                    }
+                });
+                
+                // 为 table 的 th 和 td 添加样式
+                const thElements = readmeContent.querySelectorAll('th');
+                const tdElements = readmeContent.querySelectorAll('td');
+                
+                thElements.forEach(el => {
+                    if (!el.className.includes('bg')) {
+                        el.className = 'bg-gray-200 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-4 py-2 font-semibold text-gray-900 dark:text-white text-left';
+                    }
+                });
+                
+                tdElements.forEach(el => {
+                    if (!el.className.includes('border')) {
+                        el.className = 'border border-gray-300 dark:border-gray-700 px-4 py-2 text-gray-700 dark:text-gray-300';
+                    }
+                });
+            }
+        }
+        
+        // 在 DOM 加载完成后立即应用样式
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyMarkdownStyles);
+        } else {
+            applyMarkdownStyles();
+        }
+    </script>
+    <!-- 配置 Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#6a11cb',
+                            dark: '#a855f7'
+                        },
+                        secondary: {
+                            DEFAULT: '#2575fc',
+                            dark: '#60a5fa'
+                        },
+                        'primary-dark': '#a855f7',
+                        'secondary-dark': '#60a5fa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .bg-gradient-custom {
+                background: linear-gradient(135deg, #6a11cb, #2575fc);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            /* 位移类悬停效果只在支持悬停的设备上生效 */
+            @media (hover: hover) and (pointer: fine) {
+                .card-hover:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                }
+            }
+            /* 云母效果和边框光效 */
+            .glass-panel {
+                background: rgba(255, 255, 255, 0.6);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+                position: relative;
+                overflow: hidden;
+                /* 不在此处声明 transform，避免压过同层的 .card-hover:hover */
+                transition: opacity 0.5s ease,
+                            transform 0.5s ease;
+            }
+            .glass-panel::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #6a11cb, transparent);
+                animation: border-glow 4s ease-in-out infinite;
+            }
+            .glass-panel::before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #2575fc, transparent);
+                animation: border-glow 4s ease-in-out infinite reverse;
+            }
+            /* 深色模式下的边框光效 */
+            .dark .glass-panel::after {
+                background: linear-gradient(90deg, transparent, #a855f7, transparent);
+            }
+            .dark .glass-panel::before {
+                background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+            }
+            .dark .glass-panel {
+                background: rgba(17, 24, 39, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            }
+            @keyframes border-glow {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        }
+    </style>
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* 背景样式 */
+        body {
+            
+            background-color: #121212;
+            
+        }
+        
+        /* 在没有背景图片时使用默认背景色 */
+        
+        
+        /* 背景图片容器 */
+        .bg-container {
+            
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            
+        }
+        
+        /* 背景图片 */
+        .bg-image {
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px);
+            transform: scale(1.1); /* 略微放大以避免边缘出现空白 */
+            
+        }
+        
+        /* 背景遮罩 */
+        .bg-overlay {
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f3f4f6;
+            opacity: 0.6;
+            
+        }
+        
+        /* 深色模式下的背景遮罩 */
+        .dark .bg-overlay {
+            
+            background-color: #121212;
+            
+        }
+        
+        /* 动画样式 */
+        .avatar-glow {
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px rgba(106, 17, 203, 0.3);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(106, 17, 203, 0.8);
+            }
+        }
+        /* 通用入场：由下往上淡入 */
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 个人介绍板块沿用右侧切入；写在 .animate-fade-in 之后以覆盖通用入场 */
+        .readme-content {
+            animation: slideIn 0.8s ease-out;
+            /* 播完不保留关键帧值 */
+            animation-fill-mode: none;
+        }
+        .readme-content.animate-fade-in {
+            animation: slideIn 0.8s ease-out;
+            animation-fill-mode: none;
+        }
+        /* 入场动画播完后由 JS 补上，显式关掉 animation */
+        .animate-fade-in.entrance-done,
+        .readme-content.entrance-done {
+            animation: none;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .repo-item {
+            transition: all 0.3s ease;
+        }
+        /* 同上：位移类悬停效果只在支持悬停的设备上生效 */
+        @media (hover: hover) and (pointer: fine) {
+            .repo-item:hover {
+                transform: translateX(5px);
+            }
+        }
+        .tech-icon {
+            filter: drop-shadow(0 0 5px rgba(106, 17, 203, 0.5));
+        }
+
+        /* 主题切换按钮：任意时刻只显示当前模式对应的一个图标 */
+        .theme-icon-light {
+            display: inline-block;
+        }
+        .theme-icon-dark {
+            display: none;
+        }
+        .dark .theme-icon-light {
+            display: none;
+        }
+        .dark .theme-icon-dark {
+            display: inline-block;
+        }
+
+        /* 极简模式：板块退场时淡出、下移并减弱模糊 */
+        .glass-panel.section-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        .bg-image {
+            transition: filter 0.5s ease;
+        }
+
+        /* 贡献图表配色，深浅两套由 JS 读取 */
+        :root {
+            --chart-line: #6a11cb;
+            --chart-fill: #6a11cb1A;
+            --chart-bar: #2575fc;
+            --chart-bar-fill: #2575fc33;
+            --chart-grid: rgba(0, 0, 0, 0.1);
+            --chart-text: #4B5563;
+            --chart-tooltip-bg: rgba(255, 255, 255, 0.95);
+            --chart-tooltip-text: #1F2937;
+        }
+        .dark {
+            --chart-line: #a855f7;
+            --chart-fill: #a855f71A;
+            --chart-bar: #60a5fa;
+            --chart-bar-fill: #60a5fa33;
+            --chart-grid: rgba(255, 255, 255, 0.1);
+            --chart-text: #9CA3AF;
+            --chart-tooltip-bg: rgba(17, 24, 39, 0.95);
+            --chart-tooltip-text: #F3F4F6;
+        }
+
+        /* 深浅色切换涟漪（View Transitions） */
+        :root {
+            --ripple-duration: 0.6s;
+        }
+        ::view-transition-old(root) {
+            animation: none;
+        }
+        ::view-transition-new(root) {
+            animation: theme-ripple-expand var(--ripple-duration) ease-in-out both;
+        }
+        @keyframes theme-ripple-expand {
+            from { clip-path: circle(0 at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+            to   { clip-path: circle(150% at var(--ripple-x, 50%) var(--ripple-y, 50%)); }
+        }
+        /* 动效偏好降级：JS 侧已跳过 VT，这里兜底关掉已启动的过渡 */
+        @media (prefers-reduced-motion: reduce) {
+            ::view-transition-old(root),
+            ::view-transition-new(root) {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 min-h-screen">
+    <!-- 背景容器 -->
+    <div class="bg-container">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+    
+    <!-- 顶部导航栏 -->
+    <nav class="fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- 顶栏左上角显示头像和用户名 -->
+            <div class="flex items-center space-x-3">
+                
+                <img 
+                    src="https://avatars.githubusercontent.com/u/1000000?v=4" 
+                    alt="SRInternet" 
+                    class="w-8 h-8 rounded-full border-2 border-white dark:border-gray-700 shadow-sm"
+                >
+                
+                <span class="font-bold text-lg">SRInternet</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- 极简模式开关 -->
+                <button id="minimal-mode-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors relative">
+                    <span class="sr-only">切换极简模式</span>
+                    <i class="fa-solid fa-columns text-gray-700 dark:text-gray-300"></i>
+                </button>
+                
+                <!-- 深色模式切换 -->
+                <!-- 用显式的 theme-icon / dark 作用域类控制显隐，避免两个图标同时渲染 -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <span class="sr-only">切换深浅色模式</span>
+                    <i class="fa-solid fa-moon theme-icon-light text-gray-700 dark:text-gray-300"></i>
+                    <i class="fa-solid fa-sun theme-icon-dark text-yellow-400"></i>
+                </button>
+                <a href="https://github.com/SRInternet/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- 左侧个人信息 -->
+            <div class="lg:col-span-1 animate-fade-in">
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 card-hover">
+                    <!-- 头像 -->
+                    <div class="flex justify-center mb-6">
+                        <img 
+                            src="https://avatars.githubusercontent.com/u/1000000?v=4" 
+                            alt="SRInternet" 
+                            class="w-36 h-36 rounded-full border-4 border-white dark:border-gray-700 shadow-lg avatar-glow"
+                        >
+                    </div>
+                    <!-- 基本信息 -->
+                    <div class="text-center mb-6">
+                        <h1 class="text-2xl font-bold mb-2">SRInternet</h1>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Full-stack DevOps Engineer</p>
+                        <a 
+                            href="https://github.com/SRInternet/" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-custom text-white font-medium hover:opacity-90 transition-opacity"
+                        >
+                            <i class="fa-brands fa-github mr-2"></i>
+                            访问我的 GitHub
+                        </a>
+                    </div>
+                    <!-- 统计信息 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-100 dark:bg-gray-700 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-primary dark:text-primary-dark mb-1">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">总仓库数</div>
+                        </div>
+                        <div class="bg-gray-100 dark:bg-gray-700 rounded-xl p-4 text-center">
+                            <div class="text-2xl font-bold text-secondary dark:text-secondary-dark mb-1">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">总 Stars</div>
+                        </div>
+                    </div>
+                    <!-- 技术标签 -->
+                <div class="mt-6">
+                    <h3 class="text-lg font-semibold mb-3">技术栈</h3>
+                    <div class="flex flex-wrap gap-2">
+                        
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #6a11cb;">
+                                    <i class="fa-solid fa-code mr-1 tech-icon"></i>
+                                    Python
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #2575fc;">
+                                    <i class="fa-solid fa-code mr-1 tech-icon"></i>
+                                    JavaScript
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #560bad;">
+                                    <i class="fa-solid fa-code mr-1 tech-icon"></i>
+                                    HTML/CSS
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #1e40af;">
+                                    <i class="fa-solid fa-code mr-1 tech-icon"></i>
+                                    Flask
+                                </span>
+                            
+                        
+                    </div>
+                </div>
+                </div>
+                
+                <!-- 活动图表 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold mb-3">GitHub 活动概览</h3>
+                    <div class="h-64">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Star 增长图表 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.3s;">
+                    <h3 class="text-lg font-semibold mb-3">Star 增长</h3>
+                    <div class="h-64">
+                        <canvas id="starChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 组织列表 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.4s;">
+                    <h3 class="text-lg font-semibold mb-3">所属组织</h3>
+                    
+                    <div class="py-6 text-center text-gray-500 dark:text-gray-400">
+                        <i class="fa-solid fa-users text-4xl mb-3"></i>
+                        <p>暂未加入任何组织或未公开身份</p>
+                        <a
+                            href="https://docs.github.com/en/account-and-profile/how-tos/organization-membership/publicizing-or-hiding-organization-membership"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-2 inline-block text-sm text-blue-600 dark:text-blue-400 hover:underline"
+                        >
+                            如何设置我的公开身份
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="lg:col-span-2">
+                <!-- README 内容 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 card-hover readme-content">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-file-lines text-primary dark:text-primary-dark mr-2"></i>
+                        个人介绍
+                    </h2>
+                    <div class="max-w-none" id="readme-content">
+                        <h1 id="_1">个人主页</h1>
+<p>欢迎来到我的个人主页！这里是我展示自己的空间。</p>
+<h2 id="_2">关于我</h2>
+<p>我是一名热爱编程的开发者，喜欢探索新技术和解决各种有趣的问题。</p>
+<h2 id="_3">技术栈</h2>
+<ul>
+<li>Python</li>
+<li>JavaScript</li>
+<li>HTML/CSS</li>
+<li>Flask</li>
+<li>Vue.js</li>
+<li>React</li>
+</ul>
+<h2 id="_4">项目展示</h2>
+<p>在这里你可以查看我在 GitHub 上的最新项目和贡献。</p>
+<h2 id="_5">联系我</h2>
+<p>如果你对我的项目感兴趣或者有任何问题，可以通过 GitHub 联系我。</p>
+                    </div>
+                </div>
+
+                <!-- 最近仓库 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.4s;">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-folder-open text-primary dark:text-primary-dark mr-2"></i>
+                        最近项目
+                    </h2>
+                    <div class="space-y-4">
+                        
+                            <div class="p-6 text-center text-gray-500 dark:text-gray-400">
+                                    <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                                    <p>暂无项目数据</p>
+                                </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="glass-panel bg-white/30 dark:bg-gray-800/30 shadow-inner py-6">
+        <div class="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
+            <p>© 2026 SRInternet. <a href="https://github.com/SRInternet/Home_Page/" target="_blank">个人主页</a>由 Flask + Tailwind CSS 驱动。</p>
+            <div class="mt-3 space-x-4">
+                <!-- 联系方式图标，仅在配置了有效URL时显示 -->
+                
+                <a href="https://qm.qq.com/q/c7DY18rEju" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
+                    <i class="fa-brands fa-qq"></i>
+                </a>
+                
+                
+                
+                <a href="https://space.bilibili.com/1969160969" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
+                    <i class="fa-brands fa-bilibili"></i>
+                </a>
+                
+                
+                <a href="https://www.douyin.com/user/MS4wLjABAAAATzdjtBBrLLCn69TtPMeseuEUzztbNZzw-9f13adrfiM?relation=0&amp;vid=7143257533807873316" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                
+                
+                <a href="https://www.xiaohongshu.com/user/profile/6427cf87000000002901166e?xsec_token=YBcPhyaU45_o0XD1fWkS2AJAoXOxWm09mZUN0iNRSVK3E%3D&amp;xsec_source=app_share&amp;xhsshare=CopyLink&amp;shareRedId=ODo0N0ZLPEA2NzUyOTgwNjg8OTg1OzxO&amp;apptime=1760733353&amp;share_id=f252abf542b54551b1c018c51f4a64c8&amp;share_channel=copy_link" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
+                    <i class="fa-solid fa-book"></i>
+                </a>
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 深色模式切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            // 检查本地存储或系统偏好
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            // 根据配置设置初始主题
+            const configDarkMode = 'auto';
+            if (savedTheme) {
+                htmlElement.classList.toggle('dark', savedTheme === 'dark');
+            } else if (configDarkMode === 'auto') {
+                htmlElement.classList.toggle('dark', prefersDark);
+            } else if (configDarkMode === 'dark') {
+                htmlElement.classList.add('dark');
+            }
+            
+            // 切换深浅色类名并写入 localStorage
+            const applyTheme = function() {
+                const isDark = htmlElement.classList.toggle('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            };
+            
+            // 主题切换：由按钮发起自点击点向外扩散的涟漪
+            let themeRippleRunning = false;
+            themeToggle.addEventListener('click', function(event) {
+                const canRipple = typeof document.startViewTransition === 'function'
+                    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    && !document.hidden;
+
+                if (!canRipple || themeRippleRunning) {
+                    applyTheme();
+                    return;
+                }
+
+                // 指针坐标优先；键盘触发（Enter/Space）时 clientX/Y 为 0，退回按钮中心
+                const rect = themeToggle.getBoundingClientRect();
+                const originX = event.clientX || (rect.left + rect.width / 2);
+                const originY = event.clientY || (rect.top + rect.height / 2);
+                htmlElement.style.setProperty('--ripple-x', originX + 'px');
+                htmlElement.style.setProperty('--ripple-y', originY + 'px');
+
+                themeRippleRunning = true;
+                let transition;
+                try {
+                    transition = document.startViewTransition(applyTheme);
+                } catch (e) {
+                    // 过渡启动失败时退回直接切换
+                    themeRippleRunning = false;
+                    applyTheme();
+                    return;
+                }
+                const unlock = function() { themeRippleRunning = false; };
+                transition.ready.catch(function() {});
+                transition.finished.then(unlock, unlock);
+            });
+            
+            // 监听系统主题变化
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (configDarkMode === 'auto' && !localStorage.getItem('theme')) {
+                    htmlElement.classList.toggle('dark', e.matches);
+                }
+            });
+            
+            /* 极简模式功能 */
+            const minimalModeToggle = document.getElementById('minimal-mode-toggle');
+            // 选中板块本体：.section-hidden 挂在 .glass-panel 上
+            const contentSections = document.querySelectorAll('.glass-panel');
+            const bgImage = document.querySelector('.bg-image');
+            let isMinimalMode = false;
+            
+            // 极简模式切换事件处理
+            minimalModeToggle.addEventListener('click', () => {
+                isMinimalMode = !isMinimalMode;
+
+                contentSections.forEach(section => {
+                    section.classList.toggle('section-hidden', isMinimalMode);
+                    section.style.pointerEvents = isMinimalMode ? 'none' : 'auto';
+                });
+
+                // 移除背景模糊效果
+                if (bgImage) {
+                    bgImage.style.filter = isMinimalMode ? 'blur(0px)' : 'blur(4px)';
+                }
+
+                if (isMinimalMode) {
+                    // 给极简模式按钮添加激活样式
+                    minimalModeToggle.classList.add('bg-primary/20', 'dark:bg-primary-dark/20');
+                    minimalModeToggle.querySelector('i').classList.add('text-primary', 'dark:text-primary-dark');
+                } else {
+                    // 移除极简模式按钮的激活样式
+                    minimalModeToggle.classList.remove('bg-primary/20', 'dark:bg-primary-dark/20');
+                    minimalModeToggle.querySelector('i').classList.remove('text-primary', 'dark:text-primary-dark');
+                }
+            });
+            
+            // 图表体系
+            const readChartTheme = () => {
+                const styles = getComputedStyle(document.documentElement);
+                return {
+                    line: styles.getPropertyValue('--chart-line').trim(),
+                    fill: styles.getPropertyValue('--chart-fill').trim(),
+                    bar: styles.getPropertyValue('--chart-bar').trim(),
+                    barFill: styles.getPropertyValue('--chart-bar-fill').trim(),
+                    grid: styles.getPropertyValue('--chart-grid').trim(),
+                    text: styles.getPropertyValue('--chart-text').trim(),
+                    tooltipBg: styles.getPropertyValue('--chart-tooltip-bg').trim(),
+                    tooltipText: styles.getPropertyValue('--chart-tooltip-text').trim()
+                };
+            };
+
+            // 坐标轴与提示框样式由两个图表共用
+            const buildChartOptions = (theme) => ({
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: theme.tooltipBg,
+                        titleColor: theme.tooltipText,
+                        bodyColor: theme.tooltipText,
+                        borderColor: theme.grid,
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: theme.grid
+                        },
+                        ticks: {
+                            color: theme.text
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: theme.text
+                        }
+                    }
+                }
+            });
+
+            // 每项：{ canvasId, type, labels, data, label, seriesKey }
+            const chartSpecs = [
+                {
+                    canvasId: 'activityChart',
+                    type: 'line',
+                    labels: ["1\u6708", "2\u6708", "3\u6708", "4\u6708", "5\u6708", "6\u6708", "7\u6708", "8\u6708", "9\u6708", "10\u6708", "11\u6708", "12\u6708"],
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    label: '代码提交',
+                    seriesKey: 'line'
+                },
+                {
+                    canvasId: 'starChart',
+                    type: 'bar',
+                    labels: ["1\u6708", "2\u6708", "3\u6708", "4\u6708", "5\u6708", "6\u6708", "7\u6708", "8\u6708", "9\u6708", "10\u6708", "11\u6708", "12\u6708"],
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                    label: '累计 Star',
+                    seriesKey: 'bar'
+                }
+            ];
+
+            const buildChartConfig = (spec) => {
+                const theme = readChartTheme();
+                const isBar = spec.seriesKey === 'bar';
+                return {
+                    type: spec.type,
+                    data: {
+                        labels: spec.labels,
+                        datasets: [{
+                            label: spec.label,
+                            data: spec.data,
+                            // 折线图用 line/fill，柱状图用 bar/barFill
+                            borderColor: isBar ? theme.bar : theme.line,
+                            backgroundColor: isBar ? theme.barFill : theme.fill,
+                            tension: 0.4,
+                            fill: !isBar,
+                            pointBackgroundColor: theme.line,
+                            pointBorderColor: theme.line,
+                            borderRadius: isBar ? 4 : undefined,
+                            borderWidth: isBar ? 1 : 2
+                        }]
+                    },
+                    options: buildChartOptions(theme)
+                };
+            };
+
+            // 保存每个 canvas 的实例，主题切换时统一销毁重建
+            const chartInstances = new Map();
+
+            const initCharts = () => {
+                for (const spec of chartSpecs) {
+                    const canvas = document.getElementById(spec.canvasId);
+                    if (!canvas) {
+                        continue;
+                    }
+                    chartInstances.set(spec.canvasId, new Chart(canvas, buildChartConfig(spec)));
+                }
+            };
+
+            const redrawCharts = () => {
+                for (const spec of chartSpecs) {
+                    const canvas = document.getElementById(spec.canvasId);
+                    if (!canvas) {
+                        continue;
+                    }
+                    const existing = chartInstances.get(spec.canvasId);
+                    if (existing) {
+                        existing.destroy();
+                    }
+                    chartInstances.set(spec.canvasId, new Chart(canvas, buildChartConfig(spec)));
+                }
+            };
+
+            initCharts();
+
+            // 深浅色类名挂在 documentElement，监听其变化即可实时重绘所有图表
+            const themeObserver = new MutationObserver((mutations) => {
+                for (const mutation of mutations) {
+                    if (mutation.attributeName === 'class') {
+                        redrawCharts();
+                        break;
+                    }
+                }
+            });
+            themeObserver.observe(document.documentElement, { attributes: true });
+            
+            // 入场动画管理
+            const ENTRANCE_ANIMATIONS = ['fadeIn', 'slideIn'];
+            // animationend 丢失时的兜底时长
+            const ENTRANCE_FALLBACK_MS = 1600;
+            const entrancePlayed = new WeakSet();
+
+            const finishEntrance = (el) => {
+                el.classList.add('entrance-done');
+            };
+
+            const handleEntranceEnd = (event) => {
+                const el = event.currentTarget;
+                // 忽略子元素与伪元素冒泡上来的动画事件
+                if (event.target !== el) {
+                    return;
+                }
+                if (ENTRANCE_ANIMATIONS.includes(event.animationName)) {
+                    finishEntrance(el);
+                }
+            };
+
+            const playEntrance = (el) => {
+                if (entrancePlayed.has(el)) {
+                    return;
+                }
+                entrancePlayed.add(el);
+                el.classList.add('animate-fade-in');
+                el.addEventListener('animationend', handleEntranceEnd);
+                setTimeout(() => finishEntrance(el), ENTRANCE_FALLBACK_MS);
+            };
+
+            const entranceObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+                    entranceObserver.unobserve(entry.target);
+                    playEntrance(entry.target);
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-fade-in, .card-hover').forEach(el => {
+                if (el.classList.contains('animate-fade-in')) {
+                    // 静态类：加载时已在播放，只挂收尾逻辑
+                    playEntrance(el);
+                } else {
+                    entranceObserver.observe(el);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
