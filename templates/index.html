@@ -511,7 +511,7 @@
                     <!-- 基本信息 -->
                     <div class="text-center mb-6">
                         <h1 class="text-2xl font-bold mb-2">{{ github_info.name }}</h1>
-                        <p class="text-gray-600 dark:text-gray-400 mb-4">{{ github_info.bio }}</p>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">{{ github_info.bio | replace('\n', '<br>') | safe }}</p>
                         <a 
                             href="{{ config.github_url }}" 
                             target="_blank" 
@@ -679,29 +679,39 @@
             <div class="mt-3 space-x-4">
                 <!-- 联系方式图标，仅在配置了有效URL时显示 -->
                 {% if config.contact.qq and config.contact.qq != '' %}
-                <a href="{{ config.contact.qq }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-                    <i class="fa-brands fa-qq"></i>
-                </a>
+                    {% if config.contact.qq.startswith('http') %}
+                    <a href="{{ config.contact.qq }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="QQ: {{ config.contact.qq }}"><i class="fa-brands fa-qq"></i></a>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1" title="QQ: {{ config.contact.qq }}"><i class="fa-brands fa-qq"></i><span class="text-sm">{{ config.contact.qq }}</span></span>
+                    {% endif %}
                 {% endif %}
                 {% if config.contact.wechat and config.contact.wechat != '' %}
-                <a href="{{ config.contact.wechat }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-                    <i class="fa-brands fa-weixin"></i>
-                </a>
+                    {% if config.contact.wechat.startswith('http') %}
+                    <a href="{{ config.contact.wechat }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="微信: {{ config.contact.wechat }}"><i class="fa-brands fa-weixin"></i></a>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1" title="微信: {{ config.contact.wechat }}"><i class="fa-brands fa-weixin"></i><span class="text-sm">{{ config.contact.wechat }}</span></span>
+                    {% endif %}
                 {% endif %}
                 {% if config.contact.bilibili and config.contact.bilibili != '' %}
-                <a href="{{ config.contact.bilibili }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-                    <i class="fa-brands fa-bilibili"></i>
-                </a>
+                    {% if config.contact.bilibili.startswith('http') %}
+                    <a href="{{ config.contact.bilibili }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="B站: {{ config.contact.bilibili }}"><i class="fa-brands fa-bilibili"></i></a>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1" title="B站: {{ config.contact.bilibili }}"><i class="fa-brands fa-bilibili"></i><span class="text-sm">{{ config.contact.bilibili }}</span></span>
+                    {% endif %}
                 {% endif %}
                 {% if config.contact.douyin and config.contact.douyin != '' %}
-                <a href="{{ config.contact.douyin }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
+                    {% if config.contact.douyin.startswith('http') %}
+                    <a href="{{ config.contact.douyin }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="抖音: {{ config.contact.douyin }}"><i class="fa-brands fa-tiktok"></i></a>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1" title="抖音: {{ config.contact.douyin }}"><i class="fa-brands fa-tiktok"></i><span class="text-sm">{{ config.contact.douyin }}</span></span>
+                    {% endif %}
                 {% endif %}
                 {% if config.contact.xiaohongshu and config.contact.xiaohongshu != '' %}
-                <a href="{{ config.contact.xiaohongshu }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors">
-                    <i class="fa-solid fa-book"></i>
-                </a>
+                    {% if config.contact.xiaohongshu.startswith('http') %}
+                    <a href="{{ config.contact.xiaohongshu }}" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="小红书: {{ config.contact.xiaohongshu }}"><i class="fa-solid fa-book"></i></a>
+                    {% else %}
+                    <span class="inline-flex items-center gap-1" title="小红书: {{ config.contact.xiaohongshu }}"><i class="fa-solid fa-book"></i><span class="text-sm">{{ config.contact.xiaohongshu }}</span></span>
+                    {% endif %}
                 {% endif %}
             </div>
         </div>

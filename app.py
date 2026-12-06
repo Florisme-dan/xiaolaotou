@@ -273,7 +273,7 @@ def get_github_user_info():
 
                 return {
                     "avatar_url": user_data.get('avatar_url'),
-                    "name": user_data.get('name') or username,
+                    "name": config.get('name') or user_data.get('name') or username,
                     "bio": config.get('bio', 'Python Developer'),  # 使用配置文件中的bio
                     "total_repos": total_repos,
                     "total_stars": total_stars,
