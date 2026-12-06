@@ -668,9 +668,51 @@
                         {% endif %}
                     </div>
                 </div>
+
+                <!-- 足迹相册 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.5s;">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-images text-primary dark:text-primary-dark mr-2"></i>
+                        足迹相册
+                    </h2>
+                    {% if photos %}
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        {% for p in photos %}
+                        <figure class="group cursor-pointer" data-src="{{ p.file }}" data-date="{{ p.date }}" data-caption="{{ p.caption }}">
+                            <div class="overflow-hidden rounded-xl aspect-square bg-gray-100 dark:bg-gray-700">
+                                <img src="{{ p.file }}" alt="{{ p.caption or p.date }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                            </div>
+                            <figcaption class="mt-2 text-sm">
+                                {% if p.date %}<span class="text-gray-500 dark:text-gray-400">{{ p.date }}</span>{% endif %}
+                                {% if p.caption %}<p class="text-gray-700 dark:text-gray-300 truncate">{{ p.caption }}</p>{% endif %}
+                            </figcaption>
+                        </figure>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="py-10 text-center text-gray-500 dark:text-gray-400">
+                        <i class="fa-solid fa-camera-retro text-4xl mb-3"></i>
+                        <p>足迹还在积攒中，添加照片后会显示在这里</p>
+                    </div>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </main>
+
+    <!-- 相册灯箱 -->
+    <div id="album-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
+        <button id="lightbox-close" class="absolute top-4 right-4 text-white/80 hover:text-white text-2xl transition-colors" aria-label="关闭">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <figure class="max-w-3xl w-full">
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl shadow-2xl">
+            <figcaption class="mt-3 text-center text-white">
+                <span id="lightbox-date" class="text-sm text-white/70"></span>
+                <p id="lightbox-caption" class="mt-1"></p>
+            </figcaption>
+        </figure>
+    </div>
 
     <!-- 页脚 -->
     <footer class="glass-panel bg-white/30 dark:bg-gray-800/30 shadow-inner py-6">
@@ -1006,6 +1048,39 @@
                 }
             });
         });
+
+            // 相册灯箱
+            document.addEventListener('DOMContentLoaded', function () {
+                const lightbox = document.getElementById('album-lightbox');
+                if (!lightbox) return;
+                const lbImg = document.getElementById('lightbox-img');
+                const lbDate = document.getElementById('lightbox-date');
+                const lbCaption = document.getElementById('lightbox-caption');
+                const closeBtn = document.getElementById('lightbox-close');
+
+                function openLightbox(item) {
+                    lbImg.src = item.dataset.src;
+                    lbImg.alt = item.dataset.caption || item.dataset.date || '';
+                    lbDate.textContent = item.dataset.date || '';
+                    lbCaption.textContent = item.dataset.caption || '';
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+                function closeLightbox() {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                    document.body.style.overflow = '';
+                    lbImg.src = '';
+                }
+
+                document.querySelectorAll('figure.group.cursor-pointer').forEach(function (item) {
+                    item.addEventListener('click', function () { openLightbox(item); });
+                });
+                closeBtn.addEventListener('click', closeLightbox);
+                lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+            });
     </script>
 </body>
 </html>

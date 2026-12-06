@@ -84,6 +84,32 @@ def load_config():
 # 模块加载时即加载配置（兼容直接运行与被静态构建脚本导入两种方式）
 load_config()
 
+# 读取相册清单 photos.json；缺失/损坏时返回空列表，保证页面不报错
+def load_photos():
+    photos_path = os.path.join(os.getcwd(), 'photos.json')
+    try:
+        with open(photos_path, 'r', encoding='utf-8-sig') as f:
+            data = json.load(f)
+        if not isinstance(data, list):
+            print("photos.json 顶层不是数组，相册按空处理")
+            return []
+        result = []
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            file = item.get('file', '')
+            if not file:
+                continue
+            result.append({
+                'file': file,
+                'date': item.get('date', ''),
+                'caption': item.get('caption', ''),
+            })
+        return result
+    except (FileNotFoundError, ValueError, json.JSONDecodeError) as e:
+        print(f"photos.json 不可用（{type(e).__name__}），相册按空处理")
+        return []
+
 # 读取 GitHub 令牌
 def get_github_token():
     env_token = os.environ.get('GITHUB_TOKEN', '').strip()
@@ -942,13 +968,17 @@ def index():
     print(f"背景图片配置: {background_image}")
     print(f"背景图片存在: {background_exists}")
     print(f"使用的背景图片路径: {background_path}")
-    
+
+    photos = load_photos()
+    print(f"相册照片数量: {len(photos)}")
+
     return render_template('index.html', 
                           github_info=github_info, 
                           config=config,
                           now=datetime.now(),
                           background_exists=background_exists,
-                          background_path=background_path)
+                          background_path=background_path,
+                          photos=photos)
 
 @app.route('/api/config')
 def get_config():
