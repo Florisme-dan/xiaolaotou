@@ -81,6 +81,7 @@ def load_config():
         config.setdefault('background', {}).setdefault(key, BUILTIN_CONFIG['background'][key])
     config.setdefault('contact', {})
     config.setdefault('quick_links', [])
+    config.setdefault('partners', [])
 
 # 模块加载时即加载配置（兼容直接运行与被静态构建脚本导入两种方式）
 load_config()

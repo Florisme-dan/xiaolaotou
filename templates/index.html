@@ -582,42 +582,40 @@
                     </div>
                 </div>
 
-                <!-- 组织列表 -->
+                <!-- 合作伙伴 -->
                 <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.4s;">
-                    <h3 class="text-lg font-semibold mb-3">所属组织</h3>
-                    {% if github_info.organizations %}
+                    <h3 class="text-lg font-semibold mb-3 flex items-center">
+                        <i class="fa-solid fa-handshake text-primary dark:text-primary-dark mr-2"></i>
+                        合作伙伴
+                    </h3>
+                    {% if config.partners %}
                     <ul class="space-y-3">
-                        {% for org in github_info.organizations %}
+                        {% for p in config.partners %}
                         <li class="flex items-center gap-3">
+                            {% if p.avatar %}
                             <img
-                                src="{{ org.avatar_url }}"
-                                alt="{{ org.login }}"
+                                src="{{ p.avatar }}"
+                                alt="{{ p.name }}"
                                 loading="lazy"
-                                class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-700 shadow-sm flex-shrink-0"
+                                class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-700 shadow-sm flex-shrink-0 object-cover"
                             >
-                            <a
-                                href="{{ org.url }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-dark transition-colors truncate"
-                            >
-                                {{ org.login }}
-                            </a>
+                            {% else %}
+                            <span class="w-10 h-10 rounded-full border-2 border-white dark:border-gray-700 shadow-sm flex-shrink-0 flex items-center justify-center text-white font-semibold bg-gradient-to-br from-purple-500 to-blue-500">
+                                {{ p.name[0] }}
+                            </span>
+                            {% endif %}
+                            <div class="flex-1 min-w-0">
+                                <div class="font-semibold text-gray-800 dark:text-gray-200 truncate">{{ p.name }}</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">{{ p.role }}</div>
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-300 whitespace-nowrap">{{ p.contact }}</div>
                         </li>
                         {% endfor %}
                     </ul>
                     {% else %}
                     <div class="py-6 text-center text-gray-500 dark:text-gray-400">
-                        <i class="fa-solid fa-users text-4xl mb-3"></i>
-                        <p>暂未加入任何组织或未公开身份</p>
-                        <a
-                            href="https://docs.github.com/en/account-and-profile/how-tos/organization-membership/publicizing-or-hiding-organization-membership"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="mt-2 inline-block text-sm text-blue-600 dark:text-blue-400 hover:underline"
-                        >
-                            如何设置我的公开身份
-                        </a>
+                        <i class="fa-solid fa-handshake text-4xl mb-3"></i>
+                        <p>暂无合作伙伴</p>
                     </div>
                     {% endif %}
                 </div>
