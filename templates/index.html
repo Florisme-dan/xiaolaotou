@@ -669,6 +669,27 @@
                     </div>
                 </div>
 
+                <!-- 快捷访问 -->
+                {% if config.quick_links %}
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.45s;">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-link text-primary dark:text-primary-dark mr-2"></i>
+                        快捷访问
+                    </h2>
+                    <div class="space-y-3">
+                        {% for link in config.quick_links %}
+                        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                            <span class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-primary dark:text-primary-dark"></i>
+                                {{ link.label }}
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-gray-400 text-sm"></i>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
                 <!-- 足迹相册 -->
                 <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-2xl shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.5s;">
                     <h2 class="text-2xl font-bold mb-4 flex items-center">

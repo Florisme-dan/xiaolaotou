@@ -80,6 +80,7 @@ def load_config():
     for key in ('blur', 'overlay_opacity', 'overlay_color', 'dark_overlay_color', 'image'):
         config.setdefault('background', {}).setdefault(key, BUILTIN_CONFIG['background'][key])
     config.setdefault('contact', {})
+    config.setdefault('quick_links', [])
 
 # 模块加载时即加载配置（兼容直接运行与被静态构建脚本导入两种方式）
 load_config()
