@@ -59,6 +59,7 @@ jobs:
           mkdir -p output
           cp index.html background.jpg output/
           if [ -d photos ]; then cp -r photos output/; fi
+          if [ -d audio ]; then cp -r audio output/; fi
 
       # 6. 设置GitHub Pages
       - name: Setup Pages

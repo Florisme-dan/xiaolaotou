@@ -487,12 +487,21 @@
                     <i class="fa-solid fa-moon theme-icon-light text-gray-700 dark:text-gray-300"></i>
                     <i class="fa-solid fa-sun theme-icon-dark text-yellow-400"></i>
                 </button>
+                <!-- 背景音乐开关：默认关闭，点击播放/暂停 -->
+                <button id="audio-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" title="背景音乐开关">
+                    <span class="sr-only">背景音乐开关</span>
+                    <i class="fa-solid fa-music icon-audio-paused text-gray-700 dark:text-gray-300"></i>
+                    <i class="fa-solid fa-pause icon-audio-playing text-primary dark:text-primary-dark hidden"></i>
+                </button>
                 <a href="{{ config.github_url }}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
                     <i class="fa-brands fa-github text-xl"></i>
                 </a>
             </div>
         </div>
     </nav>
+
+    <!-- 背景音乐：默认不自动播放，由顶栏按钮控制 -->
+    <audio id="bgm" src="audio/bgm.mp3" preload="auto" loop></audio>
 
     <!-- 主要内容 -->
     <main class="container mx-auto px-4 pt-24 pb-16">
@@ -1100,6 +1109,31 @@
                 lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
                 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
             });
+
+        // 背景音乐开关：默认关闭，点击播放/暂停，按钮图标随状态同步
+        document.addEventListener('DOMContentLoaded', function () {
+            const bgm = document.getElementById('bgm');
+            const audioBtn = document.getElementById('audio-toggle');
+            if (!bgm || !audioBtn) return;
+            const iconPaused = audioBtn.querySelector('.icon-audio-paused');
+            const iconPlaying = audioBtn.querySelector('.icon-audio-playing');
+            function syncAudioIcon() {
+                const playing = !bgm.paused && !bgm.ended;
+                iconPaused.classList.toggle('hidden', playing);
+                iconPlaying.classList.toggle('hidden', !playing);
+            }
+            audioBtn.addEventListener('click', function () {
+                if (bgm.paused) {
+                    bgm.play().catch(function () {});
+                } else {
+                    bgm.pause();
+                }
+            });
+            bgm.addEventListener('play', syncAudioIcon);
+            bgm.addEventListener('pause', syncAudioIcon);
+            bgm.addEventListener('ended', syncAudioIcon);
+            syncAudioIcon();
+        });
     </script>
 </body>
 </html>
