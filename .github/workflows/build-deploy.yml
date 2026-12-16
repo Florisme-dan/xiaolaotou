@@ -69,6 +69,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.0
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: './output'
 
       # 8. 部署到GitHub Pages
@@ -76,6 +77,8 @@ jobs:
         id: first_deployment
         continue-on-error: true
         uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       # 等待产物元数据传播后重试，处理偶发的 API 延迟
       - name: Wait before retrying deployment
@@ -86,3 +89,5 @@ jobs:
         id: deployment
         if: steps.first_deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
