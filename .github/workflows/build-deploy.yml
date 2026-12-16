@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.first_deployment.outputs.page_url }}
     steps:
       # 1. 检出代码库
       - name: Checkout code
@@ -73,5 +73,16 @@ jobs:
 
       # 8. 部署到GitHub Pages
       - name: Deploy to GitHub Pages
+        id: first_deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5.0.1
+
+      # 等待产物元数据传播后重试，处理偶发的 API 延迟
+      - name: Wait before retrying deployment
+        if: steps.first_deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Retry deployment to GitHub Pages
         id: deployment
+        if: steps.first_deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5.0.1
